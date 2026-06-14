@@ -2,11 +2,13 @@ import { FolderTree, Search, MessageSquare, Users, PenTool, ShieldCheck, Cpu } f
 
 export const portfolioData = {
   student: {
-    name: "Vũ Hoàng Long",
+    name: "Đinh Thái Sơn",
     id: "K70",
-    major: "Kỹ thuật Máy tính",
-    university: "Trường Đại học Công nghệ - ĐHQGHN (VNU-UET)",
-    bio: "Sinh viên năm nhất với định hướng chuyên sâu về thiết kế vi mạch, công nghệ bán dẫn và hệ thống máy tính. Đam mê ứng dụng Trí tuệ Nhân tạo và lập trình để tối ưu hóa công việc thực tế.",
+    major: "Marketing và Truyền thông",
+    university: "Trường Đại học Quản trị và Kinh doanh - Đại học Quốc gia Hà Nội",
+    shortUniversity: "HSB - VNU",
+    academicYear: "2025–26",
+    bio: "Sinh viên ngành Marketing và Truyền thông tại Trường Đại học Quản trị và Kinh doanh - Đại học Quốc gia Hà Nội.",
     skills: ["React & Web Dev", "AI Tools (ChatGPT, Gemini)", "Digital Literacy", "Research", "Team Collaboration"]
   },
   overview: [

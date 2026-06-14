@@ -1,54 +1,39 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { blurSlideUp, buttonHover, buttonTap, cardHover, lineReveal, motionViewport, staggerGrid } from '../motion/variants';
 import Hero from './Hero';
 
+const modules = [
+  { number: '01', title: 'Coursework', copy: 'Assignments and applied academic work.', tab: 'projects' },
+  { number: '02', title: 'Evidence', copy: 'Reports, media, and linked learning artifacts.', tab: 'evidence' },
+  { number: '03', title: 'Rubric', copy: 'Evaluation criteria and portfolio readiness.', tab: 'rubric' },
+  { number: '04', title: 'Reflection', copy: 'Personal insight, challenges, and next steps.', tab: 'summary' },
+];
+
 export default function HomeTab({ setActiveTab }) {
-  const { student, overview } = portfolioData;
-  const reduceMotion = useReducedMotion();
-
+  const { student } = portfolioData;
   return (
-    <div data-print-section className="home-luxury-shell space-y-0 pb-0">
+    <div className="bg-ivory">
       <Hero student={student} setActiveTab={setActiveTab} />
-
-      <section data-print-section className="home-story-section relative overflow-hidden px-3 py-24 sm:px-5 sm:py-28 lg:px-10 lg:py-36">
-        <div data-print-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_16%_30%,rgba(16,185,129,0.1),transparent_28%),radial-gradient(circle_at_88%_70%,rgba(34,211,238,0.08),transparent_30%)]" />
-        <div data-print-hidden className="luxury-noise absolute inset-0 opacity-[0.025]" />
-
-        <motion.div data-print-section initial={reduceMotion ? false : 'hidden'} whileInView="visible" viewport={motionViewport} variants={blurSlideUp} className="relative mx-auto max-w-[1280px]">
-          <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan-300/62">01 / Capability architecture</p>
-              <motion.div variants={lineReveal} className="mt-5 h-px origin-left bg-gradient-to-r from-cyan-200/40 to-transparent" />
-            </div>
-            <div>
-              <h2 className="max-w-4xl font-display text-[clamp(2.8rem,5vw,5.8rem)] font-semibold leading-[0.94] tracking-[-0.06em] text-white">Năng lực số được xây dựng qua <span className="luxury-gradient-text">thực hành thật.</span></h2>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-white/46">Hệ thống hóa các nhóm năng lực hình thành trong quá trình học tập, nghiên cứu và ứng dụng AI thành một hồ sơ có cấu trúc, minh chứng và khả năng truy xuất.</p>
-            </div>
+      <section className="border-t border-border-light px-6 py-24 sm:px-8 xl:px-16 xl:py-32">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7"><p className="editorial-label">Portfolio Navigation</p><h2 className="mt-4 text-5xl font-black tracking-[-0.055em] sm:text-6xl">Module Explorer</h2></div>
+            <p className="max-w-md text-sm leading-7 text-muted-dark lg:col-span-5 lg:justify-self-end">Navigate the academic journey through coursework, supporting evidence, assessment criteria, and reflection.</p>
           </div>
-
-          <motion.div data-print-section data-print-grid data-print-home-grid initial={reduceMotion ? false : 'hidden'} whileInView="visible" viewport={motionViewport} variants={staggerGrid} className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {overview.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <motion.article data-print-card data-print-small-card key={item.id} variants={blurSlideUp} whileHover={reduceMotion ? undefined : cardHover} className="competency-cinematic-card group relative min-h-72 overflow-hidden rounded-[26px] border border-cyan-100/[0.09] bg-[#04100e]/92 p-6 shadow-[0_16px_44px_rgba(0,0,0,0.26)]">
-                  <div data-print-hidden className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(103,232,249,0.1),transparent_68%)] opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
-                  <div className="relative flex items-start justify-between">
-                    <span className="font-mono text-[9px] tracking-[0.2em] text-cyan-100/28">0{index + 1}</span>
-                    <ArrowUpRight size={18} className="text-white/25 transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan-200" />
-                  </div>
-                  <div className="relative mt-12 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-100/[0.1] bg-cyan-100/[0.055] text-cyan-100 shadow-[0_0_30px_rgba(34,211,238,0.07)]"><Icon size={21} strokeWidth={1.65} /></div>
-                  <div className="relative mt-8"><h3 className="font-display text-xl font-semibold tracking-[-0.025em] text-white/92">{item.title}</h3><p className="mt-3 text-sm leading-7 text-white/42">{item.desc}</p></div>
-                </motion.article>
-              );
-            })}
-          </motion.div>
-
-          <motion.button type="button" onClick={() => setActiveTab('projects')} initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.98 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={motionViewport} transition={{ duration: reduceMotion ? 0 : 0.62, ease: [0.25, 0.46, 0.45, 0.94] }} whileHover={reduceMotion ? undefined : buttonHover} whileTap={reduceMotion ? undefined : buttonTap} className="mt-12 inline-flex items-center gap-3 rounded-full border border-cyan-100/[0.12] bg-[#061310]/92 px-5 py-3 text-sm font-semibold text-cyan-50/78">
-            Khám phá toàn bộ bài tập <ArrowRight size={16} />
-          </motion.button>
-        </motion.div>
+          <div className="mt-16 grid border-l border-t border-border-light sm:grid-cols-2 xl:grid-cols-4">
+            {modules.map((item, index) => (
+              <button type="button" key={item.number} onClick={() => setActiveTab(item.tab)} className={`group min-h-72 border-b border-r border-border-light bg-[#F6F3ED] p-7 text-left transition-colors hover:bg-paper ${index > 1 ? 'xl:translate-y-8' : ''}`}>
+                <span className="text-6xl font-black tracking-[-0.05em] text-charcoal/10">{item.number}</span>
+                <div className="mt-16 flex items-start justify-between gap-4"><div><h3 className="text-xl font-extrabold">{item.title}</h3><p className="mt-3 text-sm leading-6 text-muted-dark">{item.copy}</p></div><ArrowUpRight size={17} className="mt-1 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" /></div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="px-6 pb-24 pt-8 sm:px-8 xl:px-16 xl:pb-32 xl:pt-16">
+        <div className="mx-auto flex min-h-80 max-w-[1440px] items-center justify-center bg-charcoal p-10 text-center text-ivory">
+          <div><p className="editorial-label text-muted-light">Academic Framework</p><p className="mt-6 max-w-4xl text-3xl font-black leading-tight tracking-[-0.04em] sm:text-5xl">Strategy becomes credible when it is documented, reviewed, and reflected upon.</p></div>
+        </div>
       </section>
     </div>
   );
